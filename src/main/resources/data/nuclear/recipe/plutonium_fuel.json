@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " B ",
+    "BDB",
+    " B "
+  ],
+  "key": {
+    "B": "minecraft:blaze_powder",
+    "D": "minecraft:diamond"
+  },
+  "result": {
+    "id": "nuclear:plutonium_fuel",
+    "count": 1
+  }
+}
+
