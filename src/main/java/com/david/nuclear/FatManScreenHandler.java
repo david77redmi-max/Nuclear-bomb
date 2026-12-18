@@ -10,6 +10,7 @@ import net.minecraft.screen.PropertyDelegate;
 import net.minecraft.screen.ScreenHandler;
 import net.minecraft.screen.slot.Slot;
 import net.minecraft.screen.slot.SlotActionType;
+import net.minecraft.server.network.ServerPlayerEntity;
 
 public class FatManScreenHandler extends ScreenHandler {
     private final Inventory inventory;
@@ -25,7 +26,6 @@ public class FatManScreenHandler extends ScreenHandler {
         this.propertyDelegate = delegate;
         this.addProperties(delegate);
 
-        // Слот для топлива по центру (индекс 0)
         this.addSlot(new Slot(inventory, 0, 80, 26) {
             @Override
             public boolean canInsert(ItemStack stack) {
@@ -33,25 +33,24 @@ public class FatManScreenHandler extends ScreenHandler {
             }
         });
 
-        // Инвентарь игрока
         for (int row = 0; row < 3; ++row) {
             for (int col = 0; col < 9; ++col) {
                 this.addSlot(new Slot(playerInventory, col + row * 9 + 9, 8 + col * 18, 84 + row * 18));
             }
         }
 
-        // Хотбар игрока
         for (int col = 0; col < 9; ++col) {
             this.addSlot(new Slot(playerInventory, col, 8 + col * 18, 142));
         }
     }
 
-    // Если в слоте 0 лежит топливо и нажать ПКМ (button == 1) с пустой рукой — активируем бомбу!
     @Override
     public void onSlotClick(int slotIndex, int button, SlotActionType actionType, PlayerEntity player) {
         if (slotIndex == 0 && button == 1 && actionType == SlotActionType.PICKUP && getCursorStack().isEmpty()) {
             if (inventory instanceof FatManBlockEntity be && be.activateBomb()) {
-                player.closeHandledScreen();
+                if (player instanceof ServerPlayerEntity serverPlayer) {
+                    serverPlayer.closeHandledScreen();
+                }
                 return;
             }
         }
@@ -61,7 +60,9 @@ public class FatManScreenHandler extends ScreenHandler {
     @Override
     public boolean onButtonClick(PlayerEntity player, int id) {
         if (id == 0 && inventory instanceof FatManBlockEntity be && be.activateBomb()) {
-            player.closeHandledScreen();
+            if (player instanceof ServerPlayerEntity serverPlayer) {
+                serverPlayer.closeHandledScreen();
+            }
             return true;
         }
         return false;
