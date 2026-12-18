@@ -29,7 +29,7 @@ public class NuclearMod implements ModInitializer {
     public static final Block FAT_MAN_BLOCK = Registry.register(
             Registries.BLOCK,
             FAT_MAN_BLOCK_KEY,
-            new FatManBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).registryKey(FAT_MAN_BLOCK_KEY).strength(5.0f, 1200.0f))
+            new FatManBlock(AbstractBlock.Settings.copy(Blocks.IRON_BLOCK).registryKey(FAT_MAN_BLOCK_KEY).strength(-1.0f, 3600000.0f))
     );
 
     public static final Item FAT_MAN_ITEM = Registry.register(
@@ -66,4 +66,3 @@ public class NuclearMod implements ModInitializer {
         ServerTickEvents.END_WORLD_TICK.register(OptimizedExplosionManager::tick);
     }
 }
-
